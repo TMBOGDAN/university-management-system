@@ -15,9 +15,7 @@ public class ValidationUtils {
         if (email == null || email.trim().isEmpty()) {
             throw new IllegalArgumentException("Email cannot be empty");
         }
-        if (!email.contains("@")) {
-            throw new IllegalArgumentException("Email must contain @ symbol");
-        }
+        
     }
 
     public static void validateNotEmpty(String value, String fieldName) {
@@ -34,14 +32,14 @@ public class ValidationUtils {
 
     public static void validateCredits(int credits) {
         validatePositive(credits, "Credits");
-        if (credits > 20) {
-            throw new IllegalArgumentException("Credits cannot exceed 20");
+        if (credits > 6) {
+            throw new IllegalArgumentException("Credits cannot exceed 6");
         }
     }
 
     public static void validateSemester(int semester) {
-        if (semester < 1 || semester > 8) {
-            throw new IllegalArgumentException("Semester must be between 1 and 8");
+        if (semester < 1 || semester > 2) {
+            throw new IllegalArgumentException("Semester must be 1 or 2");
         }
     }
 }

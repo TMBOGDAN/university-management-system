@@ -1,0 +1,19 @@
+# Java build output
+bin/
+*.class
+
+# Runtime logs
+actions.csv
+
+# IDE local files
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local environment files
+.env
+*.local

@@ -4,16 +4,14 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.Scanner;
 
-import actions.Action;
-import actions.ActionsManager;
+import actions.Actions;
 import model.User;
 
 public class ConsoleMenu {
 
     private DatabaseManager db;
-    private ActionsManager actionsManager;
+    private Actions actions;
     private Scanner scanner;
-
     private User currentUser;
 
     public ConsoleMenu() throws SQLException {
@@ -25,7 +23,7 @@ public class ConsoleMenu {
             System.exit(0);
         }
 
-        this.actionsManager = new ActionsManager(db, currentUser, scanner);
+        this.actions = new Actions(db, currentUser, scanner);
     }
 
     private boolean login() {
@@ -88,11 +86,11 @@ public class ConsoleMenu {
     }
 
     private void executeAction(int choice) {
-        List<Action> actions = actionsManager.getActions();
+        List<String> availableActions = actions.getAvailableActions();
 
-        if (choice > 0 && choice <= actions.size()) {
+        if (choice > 0 && choice <= availableActions.size()) {
             try {
-                actions.get(choice - 1).execute();
+                actions.executeAction(choice);
             } catch (Exception e) {
                 System.err.println("Error: " + e.getMessage());
             }
@@ -119,9 +117,9 @@ public class ConsoleMenu {
 
         System.out.println();
 
-        List<Action> actions = actionsManager.getActions();
-        for (int i = 0; i < actions.size(); i++) {
-            System.out.println((i + 1) + ". " + actions.get(i).getDescription());
+        List<String> availableActions = actions.getAvailableActions();
+        for (int i = 0; i < availableActions.size(); i++) {
+            System.out.println((i + 1) + ". " + availableActions.get(i));
         }
 
         System.out.println("0. Exit");
@@ -130,11 +128,8 @@ public class ConsoleMenu {
     private int getUserChoice() {
         System.out.print("Enter choice: ");
         try {
-            int c = scanner.nextInt();
-            scanner.nextLine();
-            return c;
+            return Integer.parseInt(scanner.nextLine());
         } catch (Exception e) {
-            scanner.nextLine();
             return -1;
         }
     }

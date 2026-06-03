@@ -2,25 +2,21 @@ package model;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 public class Faculty {
     private int facultyId;
     private String name;
-    private String description;
     private List<Discipline> disciplines;
 
-    public Faculty(int facultyId, String name, String description) {
+    public Faculty(int facultyId, String name) {
         this.facultyId = facultyId;
         this.name = name;
-        this.description = description;
         this.disciplines = new ArrayList<>();
     }
 
-    public Faculty(String name, String description) {
+    public Faculty(String name) {
         this.facultyId = 0;
         this.name = name;
-        this.description = description;
         this.disciplines = new ArrayList<>();
     }
 
@@ -40,13 +36,6 @@ public class Faculty {
         this.name = name;
     }
 
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
 
     public List<Discipline> getDisciplines() {
         return disciplines;
@@ -65,21 +54,7 @@ public class Faculty {
         return "Faculty{" +
                 "id=" + facultyId +
                 ", name='" + name + '\'' +
-                ", description='" + description + '\'' +
                 ", disciplines=" + disciplines.size() +
                 '}';
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
-        Faculty faculty = (Faculty) obj;
-        return facultyId == faculty.facultyId && name.equals(faculty.name);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(facultyId, name);
     }
 }

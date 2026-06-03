@@ -1,59 +1,67 @@
-# ProiectPAo
+# Proiect PAO - Catalog Studenti
 
-Simple Java console application for managing a university catalog system.
+Aplicatie Java de consola pentru gestionarea unui catalog universitar, cu roluri pentru admin, profesori si studenti.
 
-## Features
+## Cerinte
 
-- User login with PostgreSQL database authentication
-- Admin actions:
-  - add students
-  - add teachers
-  - view students
-  - view teachers
-  - delete students
-- Teacher actions:
-  - assign grades
-  - modify grades
-  - delete grades
-- Student actions:
-  - view grades and average
-- Action logging in `actions.csv`
-
-## Project Structure
-
-- `src/main` - application entry point, menu, database config, utilities
-- `src/actions` - role-based menu actions
-- `src/model` - data models
-- `lib` - JDBC drivers
-- `database_schema.sql` - database schema
-
-## Requirements
-
-- Java JDK 8 or newer
+- Java 17
 - PostgreSQL
+- Driver PostgreSQL JDBC inclus in `lib/postgresql-42.7.1.jar`
 
-## Setup
+## Setup baza de date
 
-1. Create a PostgreSQL database named `CatalogDB`.
-2. Run the SQL script from `database_schema.sql`.
-3. Update database credentials in `src/main/DatabaseConfig.java` if needed.
-4. Make sure the JDBC libraries from `lib/` are available in your classpath.
+1. Creeaza baza de date in PostgreSQL:
 
-## Run
-
-Compile:
-
-```bash
-javac -cp "lib/*;src" src/main/App.java
+```sql
+CREATE DATABASE "CatalogDb";
 ```
 
-Run:
+2. Conecteaza-te la baza `CatalogDb`.
+3. Ruleaza scriptul `database_schema.sql`.
 
-```bash
-java -cp "lib/*;src" main.App
+Scriptul recreeaza tabelele si adauga date demo:
+
+- 1 admin
+- 5 studenti
+- 3 profesori
+- discipline, inscrieri si note
+
+## Configurare conexiune
+
+Aplicatia citeste configurarea din variabile de mediu:
+
+- `DB_URL`, implicit `jdbc:postgresql://localhost:5432/CatalogDb`
+- `DB_USER`, implicit `postgres`
+- `DB_PASS`, implicit gol
+
+Exemplu PowerShell:
+
+```powershell
+$env:DB_PASS = "parola_ta_postgres"
 ```
 
-## Notes
+## Build si rulare
 
-- The application runs in the terminal.
-- Users see different actions depending on their role: admin, teacher, or student.
+Din folderul proiectului:
+
+```powershell
+$sources = Get-ChildItem -Path src -Recurse -Filter *.java | ForEach-Object { $_.FullName }
+& 'C:\Program Files\Eclipse Adoptium\jdk-17.0.18.8-hotspot\bin\javac.exe' --release 17 -cp 'lib\postgresql-42.7.1.jar' -d bin $sources
+& 'C:\Program Files\Eclipse Adoptium\jdk-17.0.18.8-hotspot\bin\java.exe' -cp 'bin;lib\postgresql-42.7.1.jar' main.App
+```
+
+## Conturi demo
+
+```text
+Admin:   admin@gmail.com / 123
+Teacher: prof.info@gmail.com / 123
+Student: matei@student.com / 123
+```
+
+## Structura proiectului
+
+- `src/main` - pornirea aplicatiei, meniul consolei, conexiunea la baza de date
+- `src/model` - clasele model
+- `src/actions` - actiunile disponibile pentru fiecare rol
+- `database_schema.sql` - script PostgreSQL pentru recrearea bazei de date
+- `lib` - dependinte JDBC locale

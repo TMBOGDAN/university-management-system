@@ -5,20 +5,19 @@ public class Grade {
     private int value;
     private String personName;
     private String disciplineName;
-    private String description;
+    
 
     // Constructor with discipline name
-    public Grade(int id, int value, String personName, String disciplineName, String description) {
+    public Grade(int id, int value, String personName, String disciplineName) {
         this.id = id;
         this.value = value;
         this.personName = personName;
         this.disciplineName = disciplineName;
-        this.description = description;
     }
 
     // Constructor without discipline (backwards compatibility)
-    public Grade(int id, int value, String personName, String description) {
-        this(id, value, personName, "N/A", description);
+    public Grade(int id, int value, String personName) {
+        this(id, value, personName, "N/A");
     }
 
     public int getId() {
@@ -45,13 +44,9 @@ public class Grade {
         this.disciplineName = disciplineName;
     }
 
-    public String getDescription() {
-        return description;
-    }
-
     @Override
     public String toString() {
         return "Grade{person=" + personName + ", discipline=" + disciplineName + 
-               ", value=" + value + ", description=" + description + "}";
+               ", value=" + value + "}";
     }
 }
