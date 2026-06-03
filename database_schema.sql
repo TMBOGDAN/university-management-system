@@ -1,6 +1,5 @@
--- Run this script while connected to the CatalogDb database.
--- If CatalogDb does not exist yet, create it first:
--- CREATE DATABASE "CatalogDb";
+
+CREATE DATABASE "CatalogDb";
 
 BEGIN;
 
